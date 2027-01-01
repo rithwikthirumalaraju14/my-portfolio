@@ -1,11 +1,65 @@
+import { useEffect, useState } from 'react';
 import { resumeUrl } from '../utils/downloadResume';
 
+const roles = ['Query Whisperer.', 'Token Wrangler.'];
+
 export default function Hero() {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [charCount, setCharCount] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReduceMotion(media.matches);
+
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
+    if (reduceMotion) {
+      const id = setTimeout(() => {
+        setRoleIndex((index) => (index + 1) % roles.length);
+      }, 2600);
+      return () => clearTimeout(id);
+    }
+
+    const role = roles[roleIndex];
+
+    if (!deleting && charCount === role.length) {
+      const id = setTimeout(() => setDeleting(true), 1800);
+      return () => clearTimeout(id);
+    }
+
+    if (deleting && charCount === 0) {
+      const id = setTimeout(() => {
+        setDeleting(false);
+        setRoleIndex((index) => (index + 1) % roles.length);
+      }, 250);
+      return () => clearTimeout(id);
+    }
+
+    const id = setTimeout(() => {
+      setCharCount((count) => count + (deleting ? -1 : 1));
+    }, deleting ? 40 : 75);
+    return () => clearTimeout(id);
+  }, [charCount, deleting, reduceMotion, roleIndex]);
+
+  const visibleRole = reduceMotion ? roles[roleIndex] : roles[roleIndex].slice(0, charCount);
+
   return (
     <section className="hero" id="top">
       <div className="hero-copy">
         <div className="mini-pill">AI Engineer <span>●</span></div>
-        <h1>Hi, I’m Rithwik.<br />I’m a <em>Query Whisperer.</em></h1>
+        <h1>
+          Hi, I’m Rithwik.<br />
+          I’m a <em className="hero-role" aria-label="Query Whisperer or Token Wrangler">
+            <span aria-hidden="true">{visibleRole}</span>
+            <span className="hero-role-cursor" aria-hidden="true" />
+          </em>
+        </h1>
         <p>I build AI systems that turn everyday questions into useful answers. I work with language models, graph databases, and agents—taking ideas from experiments to working software.</p>
         <div className="hero-actions">
           <a className="hero-projects-link" href="#projects">View projects <span aria-hidden="true">↗</span></a>
