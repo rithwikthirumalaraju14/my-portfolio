@@ -63,7 +63,7 @@ export default function Hero() {
         <p>I build AI systems that turn everyday questions into useful answers. I work with language models, graph databases, and agents—taking ideas from experiments to working software.</p>
         <div className="hero-actions">
           <a className="hero-projects-link" href="#projects">View projects <span aria-hidden="true">↗</span></a>
-          <a className="hero-resume-link" href={resumeUrl} download="Rithwik_Thirumalaraju_Resume.pdf" type="application/pdf">
+          <a className="hero-resume-link" href={resumeUrl} download="Rithwik_Thirumalaraju_AI_resume.pdf" type="application/pdf">
             Download resume
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />

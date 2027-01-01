@@ -154,7 +154,7 @@ export default function Cta() {
 
                 <a
                   href={resumeUrl}
-                  download="Rithwik_Thirumalaraju_Resume.pdf"
+                  download="Rithwik_Thirumalaraju_AI_resume.pdf"
                   className="social-circle-btn"
                   aria-label="Download Resume"
                   title="Download Resume PDF"
@@ -244,7 +244,7 @@ export default function Cta() {
           <a href="#experience">Experience</a>
           <a href="#skills">Skills</a>
           <a href="#credentials">Credentials</a>
-          <a href={resumeUrl} download="Rithwik_Thirumalaraju_Resume.pdf" type="application/pdf">Resume ↓</a>
+          <a href={resumeUrl} download="Rithwik_Thirumalaraju_AI_resume.pdf" type="application/pdf">Resume ↓</a>
         </nav>
         <a href="#top">Back to top ↑</a>
       </footer>
