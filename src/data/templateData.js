@@ -236,9 +236,11 @@ export const credentialFolders = [
     items: [
       {
         type: 'LEADERSHIP PROGRAM',
-        name: 'Aspire Leaders Program',
+        name: '2026 Aspire Leaders Program',
         issuer: 'Aspire Institute',
-        issued: 'Issued Dec 2026',
+        issued: 'Issued Dec 2026 · 40 hours',
+        documentUrl: '/aspire-certificate.jpg',
+        documentLabel: 'View Certificate',
       },
       {
         type: 'PROJECT CERTIFICATE',
@@ -253,7 +255,7 @@ export const credentialFolders = [
   {
     id: 'education',
     title: 'Education',
-    subtitle: 'B.Tech · Class of 2024',
+    // subtitle: 'B.Tech · Class of 2024',
     actionLabel: 'Open folder',
     previewLabel: 'SVCN · JNTUA',
     previewTheme: 'light',
